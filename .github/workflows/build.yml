@@ -15,7 +15,7 @@ jobs:
         run: |
           npx --yes create-expo-app@latest app --template blank
           cd app
-          npx expo install react-native-executorch expo-sqlite expo-device expo-speech expo-notifications
+          npx expo install react-native-executorch react-native-executorch-expo-resource-fetcher expo-file-system expo-asset expo-sqlite expo-device expo-speech expo-notifications
           cp ../App.js ../app.json .
           mkdir -p src && cp ../agent.js ../db.js ../device.js src/
           npx expo prebuild --platform android --no-install
