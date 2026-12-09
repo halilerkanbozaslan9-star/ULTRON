@@ -1,0 +1,28 @@
+name: Ultron APK
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Projeyi oluştur
+        run: |
+          npx --yes create-expo-app@latest app --template blank
+          cd app
+          npx expo install react-native-executorch expo-sqlite expo-device expo-speech expo-notifications
+          cp ../App.js ../app.json .
+          mkdir -p src && cp ../agent.js ../db.js ../device.js src/
+          npx expo prebuild --platform android --no-install
+      - name: APK derle
+        working-directory: app/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ultron-APK
+          path: app/android/app/build/outputs/apk/release/app-release.apk
